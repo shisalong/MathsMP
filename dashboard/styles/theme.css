@@ -1,0 +1,249 @@
+/* Email Spam Detection Dashboard — Light Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Root Variables ─────────────────────────────────────────────────────────── */
+:root {
+    --bg-primary: #ffffff;
+    --bg-card: #f8f9fa;
+    --bg-card-hover: #f0f2f5;
+    --border: #dee2e6;
+    --accent-teal: #0d9488;
+    --accent-purple: #7c3aed;
+    --accent-red: #dc2626;
+    --accent-blue: #2563eb;
+    --accent-yellow: #d97706;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+    --font-main: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ── Global ─────────────────────────────────────────────────────────────────── */
+.stApp {
+    background-color: var(--bg-primary) !important;
+    font-family: var(--font-main) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+    background-color: #f8f9fa !important;
+    border-right: 1px solid var(--border) !important;
+}
+
+[data-testid="stSidebar"] .stMarkdown {
+    color: var(--text-secondary) !important;
+}
+
+/* ── Headers ────────────────────────────────────────────────────────────────── */
+h1, h2, h3 {
+    font-family: var(--font-main) !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+}
+
+/* ── Metric Cards ───────────────────────────────────────────────────────────── */
+[data-testid="stMetric"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    padding: 16px !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--accent-teal) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 1.8rem !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--text-secondary) !important;
+    font-size: 0.8rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────────── */
+.stButton > button {
+    background: linear-gradient(135deg, var(--accent-teal), #0f766e) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-family: var(--font-main) !important;
+    font-weight: 600 !important;
+    font-size: 0.85rem !important;
+    padding: 0.5rem 1rem !important;
+    transition: all 0.2s ease !important;
+    letter-spacing: 0.02em !important;
+    white-space: nowrap !important;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #0f766e, #0d9488) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 15px rgba(13, 148, 136, 0.25) !important;
+}
+
+/* ── Expander (CO Result Cards) ─────────────────────────────────────────────── */
+[data-testid="stExpander"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    margin-bottom: 8px !important;
+}
+
+[data-testid="stExpander"]:hover {
+    border-color: var(--accent-teal) !important;
+    background-color: var(--bg-card-hover) !important;
+}
+
+[data-testid="stExpanderToggleIcon"] {
+    color: var(--accent-teal) !important;
+}
+
+/* ── Dataframes / Tables ────────────────────────────────────────────────────── */
+[data-testid="stDataFrame"] {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.8rem !important;
+}
+
+/* ── Code blocks ────────────────────────────────────────────────────────────── */
+code, pre {
+    font-family: var(--font-mono) !important;
+    background-color: #f1f5f9 !important;
+    color: var(--accent-teal) !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--border) !important;
+}
+
+/* ── Select / Input ─────────────────────────────────────────────────────────── */
+[data-testid="stSelectbox"] > div,
+[data-testid="stNumberInput"] > div {
+    background-color: var(--bg-card) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    color: var(--text-primary) !important;
+}
+
+/* ── Progress bar ───────────────────────────────────────────────────────────── */
+[data-testid="stProgress"] > div > div {
+    background: linear-gradient(90deg, var(--accent-teal), var(--accent-purple)) !important;
+    border-radius: 4px !important;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────────── */
+hr {
+    border-color: var(--border) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* ── Alert / Info boxes ─────────────────────────────────────────────────────── */
+[data-testid="stAlert"] {
+    border-radius: 8px !important;
+    border-left-width: 4px !important;
+    font-family: var(--font-main) !important;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────────────────── */
+[data-testid="stTabs"] [role="tab"] {
+    font-family: var(--font-main) !important;
+    font-weight: 500 !important;
+    color: var(--text-secondary) !important;
+}
+
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    color: var(--accent-teal) !important;
+    border-bottom-color: var(--accent-teal) !important;
+}
+
+/* ── Custom CO Card ─────────────────────────────────────────────────────────── */
+.co-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease;
+}
+
+.co-card:hover {
+    border-color: var(--accent-teal);
+}
+
+.co-card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.co-badge {
+    background: linear-gradient(135deg, var(--accent-teal), var(--accent-purple));
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.co-title {
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.co-formula {
+    font-family: var(--font-mono);
+    color: var(--accent-teal);
+    font-size: 0.85rem;
+    background: #f0fdf9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-teal);
+    margin: 8px 0;
+}
+
+.verdict-spam {
+    color: var(--accent-red);
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.verdict-ham {
+    color: var(--accent-teal);
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+/* ── Pipeline flow ──────────────────────────────────────────────────────────── */
+.pipeline-step {
+    display: inline-block;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 4px;
+    transition: all 0.3s ease;
+}
+
+.pipeline-step.active {
+    border-color: var(--accent-teal);
+    color: var(--accent-teal);
+    background: #f0fdf9;
+    box-shadow: 0 0 12px rgba(13, 148, 136, 0.15);
+}
+
+.pipeline-arrow {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    margin: 0 4px;
+}

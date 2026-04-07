@@ -1,0 +1,77 @@
+# Dataset Registry — Email Spam Detection System
+# Each entry defines: url, format, label_col, text_col, label_map
+# Switch active dataset in .env: ACTIVE_DATASET=<key>
+
+active_dataset: sms_spam   # default: smallest, fastest for dev/demo
+
+datasets:
+
+  sms_spam:
+    name: SMS Spam Collection
+    description: 5,574 SMS messages labeled spam/ham. Smallest dataset, best for quick demos.
+    size_mb: 0.5
+    url: https://archive.ics.uci.edu/ml/machine-learning-databases/00228/smsspamcollection.zip
+    format: tsv
+    filename: SMSSpamCollection
+    text_col: text
+    label_col: label
+    label_map:
+      spam: 1
+      ham: 0
+    separator: "\t"
+    header: null
+    col_names: [label, text]
+
+  spam_assassin:
+    name: SpamAssassin Public Corpus
+    description: ~6,000 emails from Apache SpamAssassin project. Good mix of spam/ham.
+    size_mb: 30
+    url: https://spamassassin.apache.org/old/publiccorpus/
+    format: maildir
+    spam_dirs:
+      - spam_2
+      - spam_3
+    ham_dirs:
+      - easy_ham
+      - easy_ham_2
+    label_map:
+      spam: 1
+      ham: 0
+
+  enron:
+    name: Enron Email Dataset
+    description: ~33,000 emails from Enron corpus. Large, realistic email dataset.
+    size_mb: 500
+    url: https://www.cs.cmu.edu/~enron/enron_mail_20150507.tar.gz
+    format: maildir
+    label_source: kaggle
+    kaggle_dataset: wcukierski/enron-email-dataset
+    text_col: message
+    label_col: null   # requires separate label file
+    label_map:
+      spam: 1
+      ham: 0
+
+  ling_spam:
+    name: Ling-Spam Dataset
+    description: ~2,893 emails from linguistics mailing list. Clean, well-labeled.
+    size_mb: 10
+    url: https://www.kaggle.com/datasets/mandygu/lingspam-dataset
+    format: csv
+    filename: lingspam.csv
+    text_col: text
+    label_col: label
+    label_map:
+      spam: 1
+      ham: 0
+
+  trec_2007:
+    name: TREC 2007 Public Corpus
+    description: ~75,000 emails from TREC spam track. Large-scale benchmark dataset.
+    size_mb: 250
+    url: https://plg.uwaterloo.ca/~gvcormac/treccorpus07/
+    format: maildir
+    label_file: full/index
+    label_map:
+      spam: 1
+      ham: 0
